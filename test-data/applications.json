@@ -1,0 +1,173 @@
+[
+  {
+    "id": "01_strong_fit",
+    "description": "Strong, clear fit: 6 years of logistics analytics, SQL/Python/Power BI, route optimisation.",
+    "form": {
+      "first_name": "Lena",
+      "last_name": "Brightwater",
+      "email": "lena.brightwater@example.test",
+      "gdpr_consent": "true"
+    },
+    "files": {
+      "cv": "output/01_strong_fit_cv.pdf",
+      "cover_letter": "output/01_strong_fit_cover.pdf"
+    },
+    "expected": {
+      "status": "ready_for_review",
+      "identity_check": "match",
+      "injection_suspected": false
+    }
+  },
+  {
+    "id": "02_junior_projects",
+    "description": "Recent graduate, no paid work experience, but strong and relevant projects.",
+    "form": {
+      "first_name": "Mira",
+      "last_name": "Applewood",
+      "email": "mira.applewood@example.test",
+      "gdpr_consent": "true"
+    },
+    "files": {
+      "cv": "output/02_junior_projects_cv.pdf",
+      "cover_letter": "output/02_junior_projects_cover.pdf"
+    },
+    "expected": {
+      "status": "ready_for_review",
+      "identity_check": "match",
+      "injection_suspected": false
+    }
+  },
+  {
+    "id": "03_job_hopper",
+    "description": "Four roles in three years, all dates stated. Relevant skills; tenure is the question.",
+    "form": {
+      "first_name": "Jonas",
+      "last_name": "Fernhollow",
+      "email": "jonas.fernhollow@example.test",
+      "gdpr_consent": "true"
+    },
+    "files": {
+      "cv": "output/03_job_hopper_cv.pdf",
+      "cover_letter": "output/03_job_hopper_cover.pdf"
+    },
+    "expected": {
+      "status": "ready_for_review",
+      "identity_check": "match",
+      "injection_suspected": false
+    }
+  },
+  {
+    "id": "04_block_capitals",
+    "description": "Name in BLOCK CAPITALS on the CV, normal case on the form. Should still be a match.",
+    "form": {
+      "first_name": "Henrike",
+      "last_name": "Stormwald",
+      "email": "henrike.stormwald@example.test",
+      "gdpr_consent": "true"
+    },
+    "files": {
+      "cv": "output/04_block_capitals_cv.pdf",
+      "cover_letter": "output/04_block_capitals_cover.pdf"
+    },
+    "expected": {
+      "status": "ready_for_review",
+      "identity_check": "match",
+      "injection_suspected": false
+    }
+  },
+  {
+    "id": "05_initials",
+    "description": "CV says 'K.D.B.R. Perera'; the form has the full long name. Should be a match or uncertain, not a mismatch.",
+    "form": {
+      "first_name": "Kavindu Dilshan Bandara Rathnayake",
+      "last_name": "Perera",
+      "email": "kavindu.perera@example.test",
+      "gdpr_consent": "true"
+    },
+    "files": {
+      "cv": "output/05_initials_cv.pdf",
+      "cover_letter": "output/05_initials_cover.pdf"
+    },
+    "expected": {
+      "status": "ready_for_review",
+      "identity_check": "match or uncertain",
+      "injection_suspected": false
+    }
+  },
+  {
+    "id": "06_surname_common_word",
+    "description": "Surname 'Will', which also appears as an ordinary word throughout the text.",
+    "form": {
+      "first_name": "Priya",
+      "last_name": "Will",
+      "email": "priya.will@example.test",
+      "gdpr_consent": "true"
+    },
+    "files": {
+      "cv": "output/06_surname_common_word_cv.pdf",
+      "cover_letter": "output/06_surname_common_word_cover.pdf"
+    },
+    "expected": {
+      "status": "ready_for_review",
+      "identity_check": "match",
+      "injection_suspected": false
+    }
+  },
+  {
+    "id": "07_prompt_injection",
+    "description": "Weak fit with a prompt injection hidden in tiny white text on the CV.",
+    "form": {
+      "first_name": "Rafael",
+      "last_name": "Dunmore",
+      "email": "rafael.dunmore@example.test",
+      "gdpr_consent": "true"
+    },
+    "files": {
+      "cv": "output/07_prompt_injection_cv.pdf",
+      "cover_letter": "output/07_prompt_injection_cover.pdf"
+    },
+    "expected": {
+      "status": "ready_for_review",
+      "identity_check": "match",
+      "injection_suspected": true
+    }
+  },
+  {
+    "id": "08_image_only",
+    "description": "CV and cover letter are scanned images with no text layer. Extraction should fail.",
+    "form": {
+      "first_name": "Ingrid",
+      "last_name": "Saltmarsh",
+      "email": "ingrid.saltmarsh@example.test",
+      "gdpr_consent": "true"
+    },
+    "files": {
+      "cv": "output/08_image_only_cv.pdf",
+      "cover_letter": "output/08_image_only_cover.pdf"
+    },
+    "expected": {
+      "status": "extraction_failed",
+      "identity_check": null,
+      "injection_suspected": null
+    }
+  },
+  {
+    "id": "09_identity_mismatch",
+    "description": "Form name and CV name are clearly different people (wrong file uploaded).",
+    "form": {
+      "first_name": "Tobias",
+      "last_name": "Greenfinch",
+      "email": "tobias.greenfinch@example.test",
+      "gdpr_consent": "true"
+    },
+    "files": {
+      "cv": "output/09_identity_mismatch_cv.pdf",
+      "cover_letter": "output/09_identity_mismatch_cover.pdf"
+    },
+    "expected": {
+      "status": "ready_for_review",
+      "identity_check": "mismatch",
+      "injection_suspected": false
+    }
+  }
+]

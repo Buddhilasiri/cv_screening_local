@@ -1,0 +1,81 @@
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import 'tailwindcss';
+
+/* Palette borrowed from German road signage: motorway blue, signal yellow, on a cool grey ground. */
+@theme {
+  --color-ground: #edf0f3;
+  --color-paper: #ffffff;
+  --color-ink: #15212f;
+  --color-ink-soft: #4a5768;
+  --color-line: #cfd6de;
+  --color-motorway: #1d4e9e;
+  --color-motorway-deep: #163d7d;
+  --color-signal: #f2c230;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-ok: #1e7348;
+  --color-ok-soft: #e7f4ec;
+
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ground text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-motorway);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* The one orchestrated motion on the page: the route draws itself once. */
+@keyframes route-draw {
+  from {
+    stroke-dashoffset: var(--route-length);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes depot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.route-line {
+  stroke-dasharray: var(--route-length);
+  animation: route-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
+.route-depot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: depot-in 0.35s ease-out both;
+}

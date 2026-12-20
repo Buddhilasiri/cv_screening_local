@@ -1,0 +1,52 @@
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import 'tailwindcss';
+
+/* Same palette as the careers site (road signage), used more quietly: this is a work tool. */
+@theme {
+  --color-ground: #edf0f3;
+  --color-paper: #ffffff;
+  --color-ink: #15212f;
+  --color-ink-soft: #4a5768;
+  --color-line: #cfd6de;
+  --color-motorway: #1d4e9e;
+  --color-motorway-deep: #163d7d;
+  --color-motorway-soft: #e6edf8;
+  --color-signal: #f2c230;
+  --color-signal-soft: #fdf4d6;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-warn: #8a4b00;
+  --color-warn-soft: #fff1dc;
+  --color-ok: #1e7348;
+  --color-ok-soft: #e7f4ec;
+
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ground text-ink font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-motorway);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(21 33 47 / 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

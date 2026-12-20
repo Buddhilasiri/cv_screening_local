@@ -1,0 +1,64 @@
+# n8n for the CV screening project. Local development only.
+# Start:  docker compose -f n8n/docker-compose.yml up -d     (from the repo root)
+name: cv-screening
+
+services:
+  n8n:
+    # Pinned version: Data Tables are built in (added in 1.x, full CRUD node since 2.3).
+    # Upgrade on purpose, not by accident: change the tag, then `docker compose pull`.
+    image: docker.n8n.io/n8nio/n8n:3.6.8
+    container_name: cv-n8n
+    restart: unless-stopped
+
+    ports:
+      # Bound to 127.0.0.1 only: nothing else on your network can reach n8n.
+      - "127.0.0.1:5678:5678"
+
+    environment:
+      # --- Time ---
+      - GENERIC_TIMEZONE=Europe/Berlin   # used by n8n (Schedule node, dates in expressions)
+      - TZ=Europe/Berlin                 # used by the container OS and logs
+
+      # --- URLs ---
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - N8N_WEBHOOK_URL=http://localhost:5678/   # webhook URLs shown in the editor
+
+      # --- Upload size ---
+      # Two 5 MB PDFs plus form fields is about 10 MB; multipart encoding adds a little.
+      # The default request cap is 16 MiB; 32 gives headroom without being silly.
+      - N8N_PAYLOAD_SIZE_MAX=32
+      # Per-file cap for multipart uploads (MiB). The real 5 MB rule is enforced in the
+      # frontend and should be re-checked in the workflow, so this is only a backstop.
+      - N8N_FORMDATA_FILE_SIZE_MAX=10
+      # Keep binary data (the PDFs while a workflow runs) on disk, not in memory.
+      - N8N_DEFAULT_BINARY_DATA_MODE=filesystem
+
+      # --- File access ---
+      # The Read/Write Files from Disk node may only touch this folder.
+      - N8N_RESTRICT_FILE_ACCESS_TO=/data/uploads
+
+      # --- Calling Ollama on the Windows host later ---
+      # SSRF protection is off by default. If you ever turn it on, this keeps Ollama reachable.
+      - N8N_SSRF_ALLOWED_HOSTNAMES=host.docker.internal
+
+      # --- Housekeeping ---
+      - N8N_DIAGNOSTICS_ENABLED=false          # no telemetry
+      - N8N_PERSONALIZATION_ENABLED=false      # skip the "tell us about you" survey
+      - EXECUTIONS_DATA_PRUNE=true             # delete old execution logs...
+      - EXECUTIONS_DATA_MAX_AGE=168            # ...after 7 days (they contain CV text)
+
+    volumes:
+      # Named volume: n8n's database (workflows, credentials, Data Tables), encryption key.
+      - n8n_data:/home/node/.n8n
+      # Bind mount: CV and cover letter PDFs, visible on Windows in ./data/uploads.
+      - ../data/uploads:/data/uploads
+
+    extra_hosts:
+      # Docker Desktop already provides host.docker.internal; this makes it explicit
+      # (and makes the same file work on plain Linux Docker).
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  n8n_data:
